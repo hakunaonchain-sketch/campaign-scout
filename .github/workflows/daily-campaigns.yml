@@ -1,0 +1,56 @@
+name: daily-campaigns
+on:
+  schedule:
+    - cron: "30 6 * * *"   # 06:30 UTC = 7:30 AM WAT (GitHub can start scheduled runs late)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: print the message in the log instead of sending it to Telegram"
+        type: boolean
+        default: false
+      include_seen:
+        description: "Also list live niche campaigns that were already sent"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: daily-campaigns
+  cancel-in-progress: false
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
+      INCLUDE_SEEN: ${{ github.event.inputs.include_seen == 'true' && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Find new niche campaigns and send them
+        run: python scout.py
+      - name: Save seen campaigns and the ClippingAlpha map
+        if: env.DRY_RUN != '1'
+        run: |
+          git config user.name "campaign-scout"
+          git config user.email "campaign-scout@users.noreply.github.com"
+          git add seen.json ca_map.json
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Update seen campaigns [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: Tell Telegram if the job itself crashed
+        if: failure() && env.DRY_RUN != '1'
+        run: |
+          curl -s -o /dev/null -w "%{http_code}\n" "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Campaign Scout: today's run failed. Open the Actions tab in the campaign-scout repo for details." || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: campaign-scout-debug, path: work/last_run.json, retention-days: 7, if-no-files-found: ignore }
