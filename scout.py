@@ -370,11 +370,24 @@ def tg_send(text):
 
     def post(payload):
         req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return json.loads(r.read())
-        except urllib.error.HTTPError as e:
-            return {"ok": False, "description": e.read().decode()[:300]}
+        last = None
+        for attempt in range(5):  # retry transient network errors (e.g. connection reset)
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    return json.loads(r.read())
+            except urllib.error.HTTPError as e:
+                body = e.read().decode()[:300]
+                if e.code == 429 or e.code >= 500:
+                    last = f"HTTP {e.code}: {body}"
+                    time.sleep(3 * (attempt + 1))
+                    continue
+                return {"ok": False, "description": body}
+            except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+                last = repr(e)
+                log(f"Telegram network error, retry {attempt + 1}/5: {last}")
+                time.sleep(3 * (attempt + 1))
+        return {"ok": False, "description": f"network error after retries: {last}"}
+
 
     res = post({"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True})
     if not res.get("ok"):
