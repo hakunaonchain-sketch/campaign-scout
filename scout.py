@@ -130,7 +130,8 @@ def build_records(data, now):
         m = (card.get("metrics") or d.get("metrics") or {})
         budget = (cfg.get("budget") or 0) / 100
         spent = (m.get("budgetSpentCents") or 0) / 100
-        pm = [p for p in (cfg.get("payoutModel") or []) if p.get("platform")]
+        raw_pm = cfg.get("payoutModel")
+        pm = [p for p in (raw_pm if isinstance(raw_pm, list) else []) if isinstance(p, dict) and p.get("platform")]
         cp = m.get("chartPoints") or []
         launch = parse_dt(d.get("launchDate")) or parse_dt(d.get("createdAt"))
         g = content.get("guidelines")
