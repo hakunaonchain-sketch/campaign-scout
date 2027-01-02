@@ -340,6 +340,11 @@
    "name": "Androverse Clipping Campaign",
    "reported": false
   },
+  "0ec2d391-df9e-426b-a265-62b42f815055": {
+   "first_seen": "2027-01-02T07:29:31+00:00",
+   "name": "Budgeo [SLIDESHOWS] | $4K Budget | $1.50 CPM",
+   "reported": false
+  },
   "0f0e96b4-e0dc-4f18-9ac6-e6b41f070b3f": {
    "first_seen": "2026-12-16T13:53:01+00:00",
    "name": "Dhan Aziz New Music CLIPS",
@@ -1148,6 +1153,11 @@
   "382a827c-4bcf-4f1c-bc79-66c88a3d5021": {
    "first_seen": "2026-12-22T07:40:13+00:00",
    "name": "Afterlight | Turn Your iPhone Into a Digicam",
+   "reported": false
+  },
+  "3924df09-36c7-471f-aa7f-295cd46cac64": {
+   "first_seen": "2027-01-02T07:29:31+00:00",
+   "name": "Kit Barrus",
    "reported": false
   },
   "39c5e839-c278-4d92-b04a-45ebea6feb18": {
@@ -4570,6 +4580,11 @@
    "name": "Clips Hablando - 1$ por cada 1000 visitas",
    "reported": false
   },
+  "deb470d0-d522-4cbf-9ea7-be98d7e50283": {
+   "first_seen": "2027-01-02T07:29:31+00:00",
+   "name": "ALP Pouch - Podcast, UFC and Athlete Clipping",
+   "reported": false
+  },
   "deedd716-c906-4905-a830-cc48913e3c24": {
    "first_seen": "2026-12-16T13:53:01+00:00",
    "name": "The King\u2019s Court Clipping",
@@ -5255,6 +5270,11 @@
    "name": "Film Reality: Film Memes & Your Top 5",
    "reported": false
   },
+  "fd448e0e-c8fa-44ae-8830-129675e4bf61": {
+   "first_seen": "2027-01-02T07:29:31+00:00",
+   "name": "Tom's Guide CLIPPING YT",
+   "reported": false
+  },
   "fd5fd555-1ad9-4f4a-a21e-2b267c1be5ae": {
    "first_seen": "2026-12-16T13:53:01+00:00",
    "name": "PromptBlox AI (Roblox)",
@@ -5315,6 +5335,16 @@
    "score": 81
   },
   {
+   "id": "7d63b52b-91d8-4ae6-be79-2857da1a64ef",
+   "name": "Level Beast Market Levels Ads - $2.50/1K views",
+   "score": 80
+  },
+  {
+   "id": "27a504c1-0f75-43ef-8327-4f1e9665a497",
+   "name": "Level Beast Masterclass Ads - $2.50/1K views",
+   "score": 80
+  },
+  {
    "id": "e9878bba-dba7-476b-997b-67699db59278",
    "name": "TOKEN2049 Mystery Box Challenge | $2 CPM",
    "score": 80
@@ -5325,29 +5355,9 @@
    "score": 79
   },
   {
-   "id": "df1ae2b2-8847-4888-8246-d1cb16e24f13",
-   "name": "Kenan Moussly: Founder Reality, Exotic Car Shop",
-   "score": 78
-  },
-  {
-   "id": "7d63b52b-91d8-4ae6-be79-2857da1a64ef",
-   "name": "Level Beast Market Levels Clips - $1.50/1K views",
-   "score": 77
-  },
-  {
-   "id": "27a504c1-0f75-43ef-8327-4f1e9665a497",
-   "name": "Level Beast Masterclass Clips - $1.50/1K views",
-   "score": 77
-  },
-  {
    "id": "6dab6e9b-38ef-42b9-90d9-1ef99ea19ced",
    "name": "fomo x ClipFarm (Creator Aura Edits)",
    "score": 77
-  },
-  {
-   "id": "95d30b78-16a4-4f23-9d95-0d932ac326c5",
-   "name": "Robert McGee Entrepreneur Hoodie Clips + Voiceover",
-   "score": 76
   },
   {
    "id": "0e318545-21bd-4889-99f5-12de0e01aae0",
@@ -5355,14 +5365,14 @@
    "score": 76
   },
   {
+   "id": "df1ae2b2-8847-4888-8246-d1cb16e24f13",
+   "name": "Kenan Moussly: Founder Reality, Exotic Car Shop",
+   "score": 75
+  },
+  {
    "id": "8b871c87-7a03-44be-9bcd-382f73ed34a7",
    "name": "JORDAN WELCH CLIPPING",
    "score": 72
-  },
-  {
-   "id": "dc802d43-199d-4558-87ae-827b272f0e3b",
-   "name": "AlphaCino | $3 CPM | REPOSTING CAMPAIGN",
-   "score": 71
   },
   {
    "id": "dd237345-dc67-42d9-933c-9770cd4b3cee",
@@ -5390,19 +5400,29 @@
    "score": 68
   },
   {
-   "id": "ca86cd0a-80e8-4e8c-9a37-360916ac2f2a",
-   "name": "$$15,000 ThreadGuy Clipping Campaign",
-   "score": 65
+   "id": "dc802d43-199d-4558-87ae-827b272f0e3b",
+   "name": "AlphaCino | $3 CPM | REPOSTING CAMPAIGN",
+   "score": 67
   },
   {
-   "id": "63d6a48f-54de-4e75-84f9-eca6ef13023b",
-   "name": "Vulcan Pest Clipping (Shark Tank)",
-   "score": 64
+   "id": "1cc66d1c-d7bb-4cd6-addb-68093cb50908",
+   "name": "Tradever Prop Firm| $2k Budget",
+   "score": 67
+  },
+  {
+   "id": "ca86cd0a-80e8-4e8c-9a37-360916ac2f2a",
+   "name": "$$15,000 ThreadGuy Clipping Campaign",
+   "score": 63
   },
   {
    "id": "9516e9fe-f0a0-4241-b0f0-91b5db2baeb3",
    "name": "Maven Branded Clipping",
    "score": 63
+  },
+  {
+   "id": "63d6a48f-54de-4e75-84f9-eca6ef13023b",
+   "name": "Vulcan Pest Clipping (Shark Tank)",
+   "score": 62
   },
   {
    "id": "ed901480-3b3d-4948-bb2f-3271c3bf06d5",
@@ -5415,14 +5435,14 @@
    "score": 60
   },
   {
+   "id": "586210f7-cf29-438c-886d-66f18f73839a",
+   "name": "Trades By Sci",
+   "score": 58
+  },
+  {
    "id": "722616d3-c98e-4821-810c-f2d88c0edee5",
    "name": "S9 Trades Clips",
    "score": 57
-  },
-  {
-   "id": "586210f7-cf29-438c-886d-66f18f73839a",
-   "name": "Trades By Sci",
-   "score": 55
   },
   {
    "id": "b237ddaf-6320-48da-b7d7-a8d8791eb30e",
@@ -5435,15 +5455,15 @@
    "score": 48
   },
   {
-   "id": "601a9528-46cf-43b2-b181-3260a7abcb12",
-   "name": "\u0639\u0644\u064a \u0627\u0644\u062d\u0627\u0645\u062f",
-   "score": 45
-  },
-  {
    "id": "104361d6-7cf6-4e00-b8d6-7c24368aef9f",
    "name": "Clippe Marcos Twitch-Streams",
    "score": 44
+  },
+  {
+   "id": "601a9528-46cf-43b2-b181-3260a7abcb12",
+   "name": "\u0639\u0644\u064a \u0627\u0644\u062d\u0627\u0645\u062f",
+   "score": 40
   }
  ],
- "last_run": "2027-01-01T07:43:18+00:00"
+ "last_run": "2027-01-02T07:29:31+00:00"
 }
